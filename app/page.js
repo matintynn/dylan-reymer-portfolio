@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import VideoPopup from '@/components/VideoPopup';
-import { supabase } from "@/lib/supabaseClient";
 
 const projects = [
   { id: 1, vimeoId: '1137532375', title: 'CIBC SOCCER | HANDS' },
