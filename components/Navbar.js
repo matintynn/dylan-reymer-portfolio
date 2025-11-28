@@ -3,21 +3,39 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { supabase } from '@/lib/supabase';
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
     const pathname = usePathname();
 
     useEffect(() => {
         const handleScroll = () => {
-            // Change to black background after scrolling past hero (100vh)
             setScrolled(window.scrollY > window.innerHeight - 100);
         };
 
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
+
+    // Check authentication status
+    useEffect(() => {
+        checkAuth();
+
+        // Listen for auth changes
+        const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+            setIsLoggedIn(!!session);
+        });
+
+        return () => subscription.unsubscribe();
+    }, []);
+
+    async function checkAuth() {
+        const { data: { session } } = await supabase.auth.getSession();
+        setIsLoggedIn(!!session);
+    }
 
     const isActive = (path) => pathname === path;
 
@@ -32,34 +50,34 @@ export default function Navbar() {
                     }`}
             >
                 <div className="max-w-[1200px] mx-auto px-4 md:px-6 lg:px-0">
-                    <div className="flex items-center justify-between h-20 md:h-24">
+                    {/* Desktop Layout - 3 Column Grid */}
+                    <div className="hidden md:grid md:grid-cols-3 md:items-center h-24">
 
-                        {/* Left: Location - Hidden on Mobile */}
-                        <div className="hidden md:block text-[#CECECE] text-sm uppercase font-bold">
+                        {/* Left: Location */}
+                        <div className="text-[#CECECE] text-sm uppercase font-bold">
                             [Toronto, ON]
                         </div>
 
-                        {/* Center: Logo + Tagline */}
-                        <div className="flex flex-col items-center flex-1 md:flex-initial">
+                        {/* Center: Logo + Tagline - Always Centered */}
+                        <div className="flex flex-col items-center justify-center">
                             <Link href="/">
-                                <div className="flex items-center gap-2 md:gap-3">
-                                    <h1 className="font-oswald font-bold text-white text-lg md:text-2xl tracking-wide">
+                                <div className="flex items-center gap-3">
+                                    <h1 className="font-oswald font-bold text-white text-2xl tracking-wide">
                                         DYLAN REYMER
                                     </h1>
-                                    <span className="text-[#CECECE] text-lg md:text-xl">|</span>
-                                    <h2 className="font-oswald font-light text-[#CECECE] text-lg md:text-2xl tracking-wide">
+                                    <span className="text-[#CECECE] text-xl">|</span>
+                                    <h2 className="font-oswald font-light text-[#CECECE] text-2xl tracking-wide">
                                         FILM EDITOR
                                     </h2>
                                 </div>
                             </Link>
-                            {/* Tagline - Hidden on Mobile */}
-                            <p className="hidden md:block text-[#CECECE] text-xs mt-1 tracking-wider">
+                            <p className="text-[#CECECE] text-xs mt-1 tracking-wider">
                                 Every Frame, A Feeling.
                             </p>
                         </div>
 
-                        {/* Right: Desktop Nav Links - Hidden on Mobile */}
-                        <div className="hidden md:flex items-center gap-8">
+                        {/* Right: Nav Links */}
+                        <div className="flex items-center justify-end gap-8">
                             <Link
                                 href="/"
                                 className={`text-sm transition-colors duration-300 ${isActive('/') ? 'text-white' : 'text-[#CECECE] hover:text-white'
@@ -74,12 +92,39 @@ export default function Navbar() {
                             >
                                 Story
                             </Link>
+                            {isLoggedIn && (
+                                <Link
+                                    href="/admin/dashboard"
+                                    className={`text-sm transition-colors duration-300 ${isActive('/admin/dashboard') ? 'text-white' : 'text-[#CECECE] hover:text-white'
+                                        }`}
+                                >
+                                    Dashboard
+                                </Link>
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Mobile Layout - Absolute Positioning */}
+                    <div className="md:hidden relative h-20 flex items-center justify-center">
+                        {/* Center: Logo (Absolutely Centered) */}
+                        <div className="absolute left-1/2 transform -translate-x-1/2">
+                            <Link href="/">
+                                <div className="flex items-center gap-2">
+                                    <h1 className="font-oswald font-bold text-white text-lg tracking-wide">
+                                        DYLAN REYMER
+                                    </h1>
+                                    <span className="text-[#CECECE] text-lg">|</span>
+                                    <h2 className="font-oswald font-light text-[#CECECE] text-lg tracking-wide">
+                                        FILM EDITOR
+                                    </h2>
+                                </div>
+                            </Link>
                         </div>
 
-                        {/* Mobile Menu Button */}
+                        {/* Right: Mobile Menu Button (Absolute Right) */}
                         <button
                             onClick={() => setMenuOpen(!menuOpen)}
-                            className="md:hidden text-white p-2 z-50 relative"
+                            className="absolute right-0 text-white p-2 z-50"
                         >
                             <div className="w-6 h-6 flex flex-col justify-center items-center relative">
                                 <span
@@ -116,6 +161,16 @@ export default function Navbar() {
                     >
                         Story
                     </Link>
+                    {isLoggedIn && (
+                        <Link
+                            href="/admin/dashboard"
+                            onClick={handleNavClick}
+                            className={`text-2xl transition-colors duration-300 ${isActive('/admin/dashboard') ? 'text-white' : 'text-[#CECECE]'
+                                }`}
+                        >
+                            Dashboard
+                        </Link>
+                    )}
                 </div>
             </div>
 
