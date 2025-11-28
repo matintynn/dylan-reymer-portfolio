@@ -59,7 +59,7 @@ export default function Works() {
           {projects.map((project) => (
             <div
               key={project.id}
-              className="relative group cursor-pointer overflow-hidden rounded-lg aspect-video bg-black/50"
+              className="relative group cursor-pointer overflow-hidden aspect-video bg-black/50"
               onClick={() => setSelectedVideo(project)}
             >
               <iframe

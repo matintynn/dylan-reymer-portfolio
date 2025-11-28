@@ -34,7 +34,7 @@ export default function VideoPopup({ vimeoId, title, onClose }) {
                 {/* Close Button */}
                 <button
                     onClick={onClose}
-                    className="absolute -top-12 right-0 text-white hover:text-[#CECECE] transition-colors z-10"
+                    className="absolute -top-12 cursor-pointer right-0 text-white hover:text-[#CECECE] transition-colors z-10"
                     aria-label="Close video"
                 >
                     <X size={32} />

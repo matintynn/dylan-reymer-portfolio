@@ -54,7 +54,7 @@ export default function Navbar() {
                     <div className="hidden md:grid md:grid-cols-3 md:items-center h-24">
 
                         {/* Left: Location */}
-                        <div className="text-[#CECECE] text-sm uppercase font-bold">
+                        <div className="text-white text-xs uppercase font-bold">
                             [Toronto, ON]
                         </div>
 
@@ -62,16 +62,16 @@ export default function Navbar() {
                         <div className="flex flex-col items-center justify-center">
                             <Link href="/">
                                 <div className="flex items-center gap-3">
-                                    <h1 className="font-oswald font-bold text-white text-2xl tracking-wide">
+                                    <h1 className="font-oswald font-bold text-white text-xl tracking-wide">
                                         DYLAN REYMER
                                     </h1>
                                     <span className="text-[#CECECE] text-xl">|</span>
-                                    <h2 className="font-oswald font-light text-[#CECECE] text-2xl tracking-wide">
+                                    <h2 className="font-oswald font-light text-[#CECECE] text-xl tracking-wide">
                                         FILM EDITOR
                                     </h2>
                                 </div>
                             </Link>
-                            <p className="text-[#CECECE] text-xs mt-1 tracking-wider">
+                            <p className="text-[#CECECE] mt-1 tracking-wider">
                                 Every Frame, A Feeling.
                             </p>
                         </div>
