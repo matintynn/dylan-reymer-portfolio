@@ -1,9 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
-import { Trash2, Plus, LogOut, Edit2, Check, X, GripVertical } from 'lucide-react';
+import { Trash2, Plus, Edit2, Check, X, GripVertical } from 'lucide-react';
 
 export default function AdminDashboard() {
     const [projects, setProjects] = useState([]);
@@ -13,19 +12,11 @@ export default function AdminDashboard() {
     const [editingId, setEditingId] = useState(null);
     const [editTitle, setEditTitle] = useState('');
     const [draggedItem, setDraggedItem] = useState(null);
-    const router = useRouter();
 
     useEffect(() => {
-        checkAuth();
         fetchProjects();
     }, []);
 
-    async function checkAuth() {
-        const { data: { session } } = await supabase.auth.getSession();
-        if (!session) {
-            router.push('/admin');
-        }
-    }
 
     async function fetchProjects() {
         try {
@@ -162,11 +153,6 @@ export default function AdminDashboard() {
         }
     }
 
-    async function handleLogout() {
-        await supabase.auth.signOut();
-        router.push('/admin');
-    }
-
     if (loading) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-black">
@@ -179,22 +165,13 @@ export default function AdminDashboard() {
         <div className=" min-h-screen bg-black pt-40 pb-30">
             <div className="max-w-[768px] mx-auto px-4">
                 {/* Header */}
-                <div className="flex justify-between items-start mb-8">
-                    <div>
-                        <h1 className="font-oswald font-bold text-white text-2xl tracking-wide mb-2">
-                            ADMIN DASHBOARD
-                        </h1>
-                        <p className="text-[#CECECE] text-sm">
-                            Manage your portfolio projects
-                        </p>
-                    </div>
-                    <button
-                        onClick={handleLogout}
-                        className="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 text-white rounded transition-colors"
-                    >
-                        <LogOut size={18} />
-                        Logout
-                    </button>
+                <div className="mb-8">
+                    <h1 className="font-oswald font-bold text-white text-2xl tracking-wide mb-2">
+                        ADMIN DASHBOARD
+                    </h1>
+                    <p className="text-[#CECECE] text-sm">
+                        Manage your portfolio projects
+                    </p>
                 </div>
 
                 {/* Add Project Button */}
