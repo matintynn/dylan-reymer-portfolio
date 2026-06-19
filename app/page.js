@@ -9,6 +9,18 @@ export default function Works() {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const FALLBACK_PROJECTS = [
+    { id: 1, vimeo_id: '1198768700', title: 'Japan Tourism - Made to be remembered', display_order: 1 },
+    { id: 2, vimeo_id: '1180928718', title: 'Vybe With You', display_order: 2 },
+    { id: 3, vimeo_id: '1180929492', title: 'Times Six (Official Music Video)', display_order: 3 },
+    { id: 4, vimeo_id: '1180928856', title: 'Muse', display_order: 4 },
+    { id: 5, vimeo_id: '1180929447', title: 'Easy Breezy', display_order: 5 },
+    { id: 6, vimeo_id: '1180922421', title: '', display_order: 6 },
+    { id: 7, vimeo_id: '1139850540', title: '', display_order: 7 },
+    { id: 8, vimeo_id: '1135147491', title: '', display_order: 8 },
+    { id: 9, vimeo_id: '1135147876', title: '', display_order: 9 },
+  ];
+
   useEffect(() => {
     fetchProjects();
   }, []);
@@ -21,9 +33,10 @@ export default function Works() {
         .order('display_order', { ascending: true });
 
       if (error) throw error;
-      setProjects(data);
+      setProjects(data && data.length > 0 ? data : FALLBACK_PROJECTS);
     } catch (error) {
-      console.error('Error fetching projects:', error);
+      console.error('Error fetching projects, using fallback:', error);
+      setProjects(FALLBACK_PROJECTS);
     } finally {
       setLoading(false);
     }
