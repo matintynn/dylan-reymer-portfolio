@@ -109,12 +109,11 @@ export default function Navbar() {
                         {/* Center: Logo (Absolutely Centered) */}
                         <div className="absolute left-1/2 transform -translate-x-1/2">
                             <Link href="/">
-                                <div className="flex items-center gap-2">
-                                    <h1 className="font-oswald font-bold text-white text-lg tracking-wide">
+                                <div className="flex flex-col items-center">
+                                    <h1 className="font-oswald font-bold text-white text-lg tracking-wide leading-tight">
                                         DYLAN REYMER
                                     </h1>
-                                    <span className="text-[#CECECE] text-lg">|</span>
-                                    <h2 className="font-oswald font-light text-[#CECECE] text-lg tracking-wide">
+                                    <h2 className="font-oswald font-light text-[#CECECE] text-sm tracking-wide leading-tight">
                                         FILM EDITOR
                                     </h2>
                                 </div>
